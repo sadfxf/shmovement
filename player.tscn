@@ -1,0 +1,81 @@
+[gd_scene load_steps=11 format=3 uid="uid://8oiycvls7nia"]
+
+[ext_resource type="Texture2D" uid="uid://b2oa1b8024b57" path="res://victorWalk.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bw7pl1slejnn3" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://d0cf4cpikpavk" path="res://victorDead.png" id="2_hqtel"]
+[ext_resource type="Script" uid="uid://cdpc4vjql36nl" path="res://camera_2d.gd" id="3_i3pqv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sh265"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2hs0m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_hqtel")
+}],
+"loop": true,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onrkg")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onrkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3pqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqtel")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sweqy")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="player" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_onrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_sh265")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+ignore_rotation = false
+zoom = Vector2(4, 4)
+process_callback = 0
+rotation_smoothing_enabled = true
+script = ExtResource("3_i3pqv")
+
+[node name="playersprite" type="Marker2D" parent="."]
+
+[node name="body" type="AnimatedSprite2D" parent="playersprite"]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_2hs0m")
+animation = &"idle"

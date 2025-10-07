@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dm7n357eu6w7e"
+path="res://.godot/imported/Älfsborg 1981.mp3-bcf56af6cf1fe0bbc7897f848dd7c1d8.mp3str"
+
+[deps]
+
+source_file="res://Älfsborg 1981.mp3"
+dest_files=["res://.godot/imported/Älfsborg 1981.mp3-bcf56af6cf1fe0bbc7897f848dd7c1d8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
